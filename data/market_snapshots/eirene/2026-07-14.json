@@ -1,0 +1,56 @@
+{
+  "competitors": [
+    {
+      "name": "Third Wave Coffee Roasters",
+      "price_point": "\u20b9150-260 per drink",
+      "notable_offerings": [
+        "Pour-over/AeroPress/syphon bar",
+        "Cappuccino as signature draw",
+        "Indiranagar flagship"
+      ]
+    },
+    {
+      "name": "Blue Tokai Coffee Roasters",
+      "price_point": "Premium, roughly \u20b9200-350 per drink (estimated from category positioning; exact menu pricing wasn't published)",
+      "notable_offerings": [
+        "Single-origin pour-overs",
+        "Roast-date transparency on packaging",
+        "Flagship roastery-cafe experience"
+      ]
+    },
+    {
+      "name": "Starbucks (Tata Starbucks)",
+      "price_point": "\u20b9215-375 (cappuccino from ~\u20b9215, frappuccino \u20b9310-375)",
+      "notable_offerings": [
+        "Frappuccino range",
+        "Loyalty/rewards app",
+        "Large-format seating"
+      ]
+    },
+    {
+      "name": "Cafe Coffee Day",
+      "price_point": "\u20b9100-300, the cheapest tier of the competitive set",
+      "notable_offerings": [
+        "Budget combo deals",
+        "Deepest reach into non-premium neighborhoods"
+      ]
+    },
+    {
+      "name": "Maverick & Farmer",
+      "price_point": "Mid-premium specialty, estimated in line with Third Wave/Blue Tokai (exact menu pricing not published)",
+      "notable_offerings": [
+        "Clarified cappuccino",
+        "Manual brew bar",
+        "Cold brews"
+      ]
+    },
+    {
+      "name": "Kind Roastery & Brew Room",
+      "price_point": "Specialty pricing, estimated similar to Third Wave/Blue Tokai (exact menu pricing not published)",
+      "notable_offerings": [
+        "In-house roasted single-origin beans",
+        "Pour-over program"
+      ]
+    }
+  ]
+}
