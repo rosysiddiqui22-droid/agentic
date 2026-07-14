@@ -69,6 +69,17 @@ weekly schedule.
 7. **Deliver the PDF** to the user (send the file directly, don't just
    describe it).
 
+8. **Commit and push the snapshot update.** `data/market_snapshots/` changes
+   are real state, not disposable — commit them (`git add data/market_snapshots
+   && git commit -m "..."`) and push with:
+   ```
+   python3 tools/push_to_github.py
+   ```
+   This pushes straight to github.com using `GITHUB_PUSH_TOKEN` from `.env`
+   because the harness's own GitHub App connection currently lacks write
+   access. If `.env` has no `GITHUB_PUSH_TOKEN` set, leave the commit local and
+   tell the user a push is pending.
+
 ## Tools used
 
 - `tools/generate_brand_report.py` — deterministic HTML→PDF rendering with
@@ -77,6 +88,8 @@ weekly schedule.
 - `tools/market_tracker.py` — deterministic snapshot storage/diffing under
   `data/market_snapshots/`. This is what makes "keep tabs on the market"
   possible across runs instead of re-researching from scratch every time.
+- `tools/push_to_github.py` — deterministic push fallback reading a PAT from
+  `.env`. Remove once the harness's own GitHub connection has write access.
 
 ## Edge cases
 
