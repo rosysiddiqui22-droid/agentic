@@ -1,0 +1,14 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eirene logo mark">
+  <circle cx="100" cy="100" r="96" fill="#F3E9DC" stroke="#3B2A1E" stroke-width="4"/>
+  <path d="M62 95 h76 l-8 55 a10 10 0 0 1 -10 9 h-40 a10 10 0 0 1 -10 -9 Z"
+        fill="none" stroke="#3B2A1E" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M138 105 q22 0 22 20 q0 20 -22 20"
+        fill="none" stroke="#3B2A1E" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="100" cy="163" rx="46" ry="6" fill="none" stroke="#3B2A1E" stroke-width="4"/>
+  <path d="M85 90 C80 75 90 65 85 52 C81 42 88 33 96 26"
+        fill="none" stroke="#7C8A5D" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(108,20) rotate(-30)">
+    <path d="M0,-17 C10,-11 10,11 0,17 C-10,11 -10,-11 0,-17 Z" fill="#7C8A5D"/>
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="#F3E9DC" stroke-width="1.5"/>
+  </g>
+</svg>
