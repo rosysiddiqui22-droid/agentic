@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2.2cm 1.8cm 2.4cm 1.8cm;
+    @bottom-center {
+      content: "{{ brand.name }} \2014 Competitor Analysis \2014 Page " counter(page) " of " counter(pages);
+      font-family: "{{ brand.fonts.body }}";
+      font-size: 8pt;
+      color: {{ brand.colors.muted }};
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "{{ brand.fonts.body }}", sans-serif;
+    color: {{ brand.colors.text }};
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: "{{ brand.fonts.display }}", serif;
+    color: {{ brand.colors.primary }};
+    margin-bottom: 0.3em;
+  }
+  .cover {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 4cm;
+  }
+  .cover img.logo { width: 120px; margin-bottom: 0.6cm; }
+  .cover .wordmark {
+    font-family: "{{ brand.fonts.display }}", serif;
+    font-size: 40pt;
+    color: {{ brand.colors.primary }};
+    letter-spacing: 2px;
+  }
+  .cover .tagline {
+    font-style: italic;
+    color: {{ brand.colors.accent }};
+    margin-top: 0.1cm;
+    font-size: 12pt;
+  }
+  .cover .report-title {
+    margin-top: 2.2cm;
+    font-size: 20pt;
+    color: {{ brand.colors.text }};
+  }
+  .cover .meta {
+    margin-top: 0.4cm;
+    color: {{ brand.colors.muted }};
+    font-size: 10pt;
+  }
+  section { margin-bottom: 0.9cm; }
+  .rule {
+    border: none;
+    border-top: 2px solid {{ brand.colors.accent }};
+    width: 40px;
+    margin: 0.15cm 0 0.5cm 0;
+  }
+  .competitor {
+    border: 1px solid {{ brand.colors.secondary }};
+    background: color-mix(in srgb, {{ brand.colors.secondary }} 45%, white);
+    border-radius: 6px;
+    padding: 0.4cm 0.5cm;
+    margin-bottom: 0.4cm;
+    page-break-inside: avoid;
+  }
+  .competitor h3 { margin: 0 0 0.1cm 0; font-size: 13pt; }
+  .competitor .price {
+    display: inline-block;
+    color: {{ brand.colors.accent }};
+    font-weight: bold;
+    font-size: 9.5pt;
+    margin-bottom: 0.2cm;
+  }
+  .cols { display: flex; gap: 0.5cm; }
+  .col { flex: 1; }
+  .col h4 {
+    font-family: "{{ brand.fonts.body }}", sans-serif;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: {{ brand.colors.muted }};
+    margin: 0 0 0.1cm 0;
+  }
+  ul { margin: 0; padding-left: 0.45cm; }
+  li { margin-bottom: 0.1cm; }
+  .callout {
+    background: color-mix(in srgb, {{ brand.colors.accent }} 12%, white);
+    border-left: 3px solid {{ brand.colors.accent }};
+    padding: 0.3cm 0.5cm;
+    margin-bottom: 0.3cm;
+  }
+  .source { font-size: 8pt; color: {{ brand.colors.muted }}; }
+  .watchlist-item { margin-bottom: 0.15cm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img class="logo" src="{{ logo_uri }}" alt="{{ brand.name }} logo">
+  <div class="wordmark">{{ brand.name|lower }}</div>
+  <div class="tagline">{{ brand.tagline }}</div>
+  <div class="report-title">Competitor Analysis &amp; Market Intelligence</div>
+  <div class="meta">{{ business.name }} &middot; {{ report_date }}</div>
+</div>
+
+<section>
+  <h2>Executive Summary</h2>
+  <hr class="rule">
+  <p>{{ executive_summary }}</p>
+</section>
+
+{% if market_changes %}
+<section>
+  <h2>What's Changed Since Last Review</h2>
+  <hr class="rule">
+  {% for change in market_changes %}
+  <div class="callout">{{ change }}</div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section>
+  <h2>Competitor Landscape</h2>
+  <hr class="rule">
+  {% for c in competitors %}
+  <div class="competitor">
+    <h3>{{ c.name }}</h3>
+    {% if c.price_point %}<div class="price">{{ c.price_point }}</div>{% endif %}
+    <p>{{ c.summary }}</p>
+    <div class="cols">
+      <div class="col">
+        <h4>Strengths</h4>
+        <ul>{% for s in c.strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+      </div>
+      <div class="col">
+        <h4>Weaknesses</h4>
+        <ul>{% for w in c.weaknesses %}<li>{{ w }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% if c.notable_offerings %}
+    <div class="col" style="margin-top:0.2cm;">
+      <h4>Notable Offerings</h4>
+      <ul>{% for o in c.notable_offerings %}<li>{{ o }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if c.source_url %}<div class="source">Source: {{ c.source_url }}</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>What's Working Well For Them</h2>
+  <hr class="rule">
+  <ul>{% for w in whats_working %}<li>{{ w }}</li>{% endfor %}</ul>
+</section>
+
+<section>
+  <h2>Opportunities for {{ business.name }}</h2>
+  <hr class="rule">
+  <ul>{% for o in opportunities %}<li>{{ o }}</li>{% endfor %}</ul>
+</section>
+
+{% if market_tracker %}
+<section>
+  <h2>Ongoing Market Watchlist</h2>
+  <hr class="rule">
+  <p>Track these signals to keep tabs on the competitive landscape going forward:</p>
+  <ul>
+    {% for item in market_tracker.watchlist %}
+    <li class="watchlist-item">{{ item }}</li>
+    {% endfor %}
+  </ul>
+  {% if market_tracker.next_review_date %}
+  <p class="source">Next scheduled review: {{ market_tracker.next_review_date }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+</body>
+</html>

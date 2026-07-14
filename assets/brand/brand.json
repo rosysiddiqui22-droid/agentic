@@ -1,0 +1,16 @@
+{
+  "name": "Eirene",
+  "tagline": "Coffee, unhurried.",
+  "colors": {
+    "primary": "#3B2A1E",
+    "secondary": "#F3E9DC",
+    "accent": "#7C8A5D",
+    "text": "#241812",
+    "muted": "#8C7A68"
+  },
+  "fonts": {
+    "display": "DejaVu Serif",
+    "body": "DejaVu Sans"
+  },
+  "logo": "assets/brand/logo.svg"
+}
